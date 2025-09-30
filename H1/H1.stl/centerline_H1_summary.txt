@@ -1,0 +1,5 @@
+Longitud centerline: 0.748 m
+Robot Ø = 30.0 mm  (r = 15.0 mm)
+Holgura mínima: -11.0 mm  (umbral 2.0 mm)
+Porcentaje puntos con holgura >= 2.0 mm: 64.3%
+Curvatura máxima: 28.433 1/m  → radio mínimo ≈ 0.035 m

@@ -1,0 +1,35 @@
+<sdf version="1.6">
+  <world name="burrow_world">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <model name="burrow">
+      <static>true</static>
+      <link name="burrow_link">
+        <visual name="mesh_vis">
+          <geometry>
+            <mesh>
+              <!-- RUTA ABSOLUTA a tu STL -->
+              <uri>file:///home/aida/dev_ws_66/src/urdf_example/mesh/F.stl</uri>
+              <!-- Si el STL está en mm, usa 0.001 0.001 0.001 -->
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="mesh_col">
+          <geometry>
+            <mesh>
+              <uri>file:///home/aida/dev_ws_66/src/urdf_example/mesh/F.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

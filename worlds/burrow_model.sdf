@@ -1,0 +1,31 @@
+<sdf version="1.6">
+  <model name="burrow">
+    <static>true</static>
+    <pose>0 0 0.2 0 0 0</pose> <!-- súbelo 0.2 m para que no quede enterrado -->
+    <link name="burrow_link">
+      <visual name="vis">
+        <geometry>
+          <mesh>
+            <!-- AJUSTA esta ruta a la real de tu STL -->
+            <uri>file:///home/aida/dev_ws_66/src/urdf_example/mesh/F.stl</uri>
+            <!-- Si tu STL está en mm, usa 0.001 0.001 0.001 -->
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.7 0.7 0.7 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="col">
+        <geometry>
+          <mesh>
+            <uri>file:///home/aida/dev_ws_66/src/urdf_example/mesh/F.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

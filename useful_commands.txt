@@ -1,0 +1,78 @@
+Centerline
+python ~/dev_ws_66/src/urdf_example/scripts/stl_to_centerline.py \
+  "/ruta/a/TU_TUNEL.stl" "$HOME/centerline_<ID>.csv" --pitch 0.01 --step 0.02
+
+
+Análisis (opcional)
+python ~/dev_ws_66/src/urdf_example/scripts/analyze_centerline.py \
+  "/ruta/a/TU_TUNEL.stl" "$HOME/centerline_<ID>.csv" \
+  --robot_diam 30 --th_mm 2 \
+  --out_csv "$HOME/centerline_<ID>_analysis.csv" \
+  --summary_txt "$HOME/centerline_<ID>_summary.txt"
+
+
+RViz + publicación
+rviz2   # (o ros2 launch urdf_example rsp.launch.py use_rviz:=true)
+python ~/dev_ws_66/src/urdf_example/scripts/centerline_markers.py \
+  --centerline "$HOME/centerline_.csv" \
+  --analysis  "$HOME/centerline_ _analysis.csv" \
+  --frame world --thickness 0.01 --th_mm 2 --sphere_scale 0.02
+
+
+rviz + mesh + centerline
+source /opt/ros/humble/setup.bash
+python ~/dev_ws_66/src/urdf_example/scripts/stl_mesh_marker.py \
+  --stl "/home/aida/dev_ws_66/src/urdf_example/mesh/F.stl" \
+  --frame world --topic /tunnel_mesh --scale 1.0 \
+  --color 0.85 0.85 0.9 0.4
+
+
+source /opt/ros/humble/setup.bash
+python ~/dev_ws_66/src/urdf_example/scripts/centerline_markers.py \
+  --centerline "$HOME/F/F.stl/centerline_F.csv" \
+  --analysis  "$HOME/F/F.stl/centerline_F_analysis.csv" \
+  --frame world --thickness 0.01 --th_mm 2 --sphere_scale 0.02
+
+
+configuración robots:
+python ~/dev_ws_66/src/urdf_example/scripts/grid_search.py \
+  --case F2:"$HOME/centerline_F2.csv":"$HOME/centerline_F2_analysis.csv":"/home/aida/dev_ws_66/src/urdf_example/mesh/F_2(2).stl" \
+  --diams_mm 10 12 14 16 18 20 22 24 26 28 30 32 \
+  --L_m 0.04 0.05 0.06 0.08 \
+  --phis_deg 60 75 90 110 \
+  --nlinks 8 10 12 \
+  --th_mm 2 \
+  --out_dir "$HOME/day3_grid"
+  
+  
+graficos:
+MPLBACKEND=Agg python ~/dev_ws_66/src/urdf_example/scripts/plot_configs.py \
+  --csv_all "$HOME/F/F_grid/day3_F_grid.csv" \
+  --csv_top "$HOME/F/F_grid/day3_global_top.csv" \
+  --outdir "$HOME/figs_cfg"
+
+
+sacar graficos de angulos:
+yaw
+python src/urdf_example/scripts/geogebra.py \
+  --csv "$HOME/F/angles_manual.csv" \
+  --outdir "$HOME/figs_angles" \
+  --L 0.04 --phi_deg 110 \
+  --mode yaw --only_waypoint P2 \
+  --base_dir x --rotate_deg 180 \
+  --cmap turbo --zero_eps 0.01
+
+
+pitch
+python src/urdf_example/scripts/P0_P3_plots.py \
+  --csv "$HOME/H2/angles_manual.csv" \
+  --outdir "$HOME/figs_angles" \
+  --L 0.04 --phi_deg 110 \
+  --mode pitch --only_waypoint P3 \
+  --base_dir y --rotate_deg 90 \
+  --cmap turbo --zero_eps 0.01
+  
+  
+publicar csv en rviz:
+python src/urdf_example/scripts/csv_joint_state_publiher.py   --csv "$HOME/G/angles_manual.csv"   --topic /joint_states   --hz 15 --hold 1.2 --repeat   --order yaw_pitch
+  
